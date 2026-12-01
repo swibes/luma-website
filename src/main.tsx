@@ -10,6 +10,7 @@ import './styles.css';
 const Downloads = lazy(() => import('./Pages').then((m) => ({ default: m.Downloads })));
 const Changelog = lazy(() => import('./Changelog').then((m) => ({ default: m.Changelog })));
 const Lyra = lazy(() => import('./Pages').then((m) => ({ default: m.Lyra })));
+const AfterEffects = lazy(() => import('./Pages').then((m) => ({ default: m.AfterEffects })));
 const Support = lazy(() => import('./Pages').then((m) => ({ default: m.Support })));
 const Privacy = lazy(() => import('./Pages').then((m) => ({ default: m.Privacy })));
 function ScrollManager() {
@@ -61,6 +62,7 @@ function App() {
                   <Route path="/downloads" element={<Downloads />} />
                   <Route path="/changelog" element={<Changelog />} />
                   <Route path="/lyra" element={<Lyra />} />
+                  <Route path="/after-effects" element={<AfterEffects />} />
                   <Route path="/support" element={<Support />} />
                   <Route path="/privacy" element={<Privacy />} />
                   <Route

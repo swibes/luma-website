@@ -1961,3 +1961,39 @@ main:focus {
     width: min(100%, 280px);
   }
 }
+.ae-hero {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 32px;
+}
+.ae-hero > svg {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  color: #a596ff;
+}
+.ae-hero p {
+  color: #aaa8b8;
+  line-height: 1.7;
+  max-width: 560px;
+}
+.ae-hero .button {
+  flex-shrink: 0;
+}
+.ae-install {
+  margin-top: 48px;
+}
+.ae-install li {
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+.ae-install code {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 800px) {
+  .ae-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,3 +1,4 @@
+import { Clapperboard, Layers, Sparkles, FolderOpen, Settings2 } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -81,17 +82,15 @@ export function Downloads() {
         <div className="download-details">
           <h3>Before installing</h3>
           <p>
-            This early preview needs a one-time PowerShell setup that enables CEP developer mode
-            for your Windows account. It is intended for users comfortable installing development
+            This early preview needs a one-time PowerShell setup that enables CEP developer mode for
+            your Windows account. It is intended for users comfortable installing development
             extensions; the ZXP/UXP Installer route has not been verified.
           </p>
           <p>
             After extracting the ZIP, follow INSTALLATION.md. The extension requires the official
             Luma 2.1.4 Windows executable and has known feature and testing limits.
           </p>
-          <a href={`${import.meta.env.BASE_URL}downloads/luma-ae-installation.md`}>
-            Read installation and limitations
-          </a>
+          <a href="#/after-effects">Explore Luma for After Effects</a>
         </div>
       </section>
       <div className="two-columns prose">
@@ -143,6 +142,113 @@ export function Downloads() {
         <a className="text-link" href={config.releases}>
           All GitHub releases
         </a>
+      </section>
+    </div>
+  );
+}
+export function AfterEffects() {
+  const steps = [
+    [
+      'Download and extract',
+      'Download the Windows preview ZIP and extract the whole folder to a writable location. Keep CSXS, host, panel and scripts together.',
+    ],
+    [
+      'Enable CEP preview mode',
+      'Close After Effects. Open PowerShell in the extracted folder and run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\install-dev.ps1. This enables CEP developer mode for your Windows account.',
+    ],
+    [
+      'Connect Luma',
+      'Restart After Effects and open Window > Extensions > Luma for After Effects. In Settings, select your installed Luma.exe and a permanent media folder.',
+    ],
+    [
+      'Download and import',
+      'Paste a media link, choose options and import destination, then select Download and import. Keep downloaded media in place because projects reference those files.',
+    ],
+  ];
+  const features = [
+    [
+      Clapperboard,
+      'Media',
+      'Download media through the Luma engine and import completed local files into the project or active composition.',
+    ],
+    [Layers, 'Edit', 'Create common layer types and use compact composition and layer utilities.'],
+    [Sparkles, 'FX', 'Apply a small selection of native After Effects effects to selected layers.'],
+    [
+      FolderOpen,
+      'Library',
+      'Find recent extension downloads and import them again without redownloading.',
+    ],
+    [
+      Settings2,
+      'Settings',
+      'Choose the Luma executable, media folder, appearance, timer mode and render protection.',
+    ],
+  ];
+  return (
+    <div className="page-container lyra-page ae-page">
+      <PageHeading label="LUMA · AFTER EFFECTS" title="Bring your media into the edit.">
+        A compact Luma companion for downloading, importing and a few everyday After Effects tasks.
+      </PageHeading>
+      <div className="lyra-status">
+        <img src={asset('brand/luma-cat.svg')} alt="" /> Windows preview · Version 0.1.1 · AE
+        2022–2027 declared
+      </div>
+      <section className="lyra-display ae-hero">
+        <Clapperboard />{' '}
+        <div>
+          <h2>Paste a link. Keep editing.</h2>
+          <p>
+            Downloads run through Luma and are saved as persistent files before After Effects
+            imports them.
+          </p>
+        </div>
+        <Link className="button primary" to="/downloads">
+          <Download size={17} /> Get the preview
+        </Link>
+      </section>
+      <div className="lyra-features">
+        {features.map(([Icon, title, body]) => {
+          const I = Icon as typeof Clapperboard;
+          return (
+            <section key={String(title)}>
+              <I />
+              <h3>{String(title)}</h3>
+              <p>{String(body)}</p>
+            </section>
+          );
+        })}
+      </div>
+      <section className="notice prose ae-install">
+        <h2>Install the preview</h2>
+        <ol>
+          {steps.map(([title, body]) => (
+            <li key={title}>
+              <b>{title}.</b> {body}
+            </li>
+          ))}
+        </ol>
+        <p>
+          <b>Important:</b> This is an unsigned CEP preview, not a signed ZXP. The install script
+          enables CEP developer mode for your Windows account. Only the developer’s installed AE
+          version has been directly tested; the manifest declares AE 2022–2027, so other versions
+          need user verification.
+        </p>
+        <p>
+          The extension currently requires the official Luma 2.1.4 Windows executable. It offers
+          core download/import, timer, layer utilities, selected effects and a local library; it
+          does not implement every feature in the original development specification.
+        </p>
+        <h3>Update or remove</h3>
+        <p>
+          To update, close AE, extract the new preview and rerun its installer. To remove it, close
+          AE and delete only <code>%APPDATA%\Adobe\CEP\extensions\com.swibes.luma.ae</code>.
+          Downloaded files stay in the media folder you selected.
+        </p>
+        <p>
+          Active editing time estimates panel activity only. Deferred imports use the Import waiting
+          media button. Rendering blocks new downloads but does not suspend encoding already
+          running.
+        </p>
       </section>
     </div>
   );

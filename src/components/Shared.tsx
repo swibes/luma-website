@@ -36,6 +36,7 @@ export function Brand() {
 const links = [
   ['/#features', 'Features'],
   ['/lyra', 'Lyra'],
+  ['/after-effects', 'After Effects'],
   ['/downloads', 'Downloads'],
   ['/changelog', 'Changelog'],
   ['/support', 'Support'],
