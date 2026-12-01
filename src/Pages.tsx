@@ -64,6 +64,36 @@ export function Downloads() {
           <a href={config.releases}>Read official release details</a>
         </div>
       </section>
+      <section className="download-panel ae-preview-panel">
+        <div>
+          <img src={asset('brand/luma-cat.svg')} width="62" height="62" alt="" />
+          <h2>Luma for After Effects</h2>
+          <p>Public preview · Windows · After Effects 2025</p>
+          <a
+            className="button primary"
+            href={`${import.meta.env.BASE_URL}downloads/luma-ae-0.1.0-preview-windows-ae2025.zip`}
+            download
+          >
+            <Download size={17} /> Download preview
+          </a>
+          <p className="caption">Version 0.1.0 · ZIP setup · Not a signed ZXP</p>
+        </div>
+        <div className="download-details">
+          <h3>Before installing</h3>
+          <p>
+            This early preview needs a one-time PowerShell setup that enables CEP developer mode
+            for your Windows account. It is intended for users comfortable installing development
+            extensions; the ZXP/UXP Installer route has not been verified.
+          </p>
+          <p>
+            After extracting the ZIP, follow INSTALLATION.md. The extension requires the official
+            Luma 2.1.4 Windows executable and has known feature and testing limits.
+          </p>
+          <a href={`${import.meta.env.BASE_URL}downloads/luma-ae-installation.md`}>
+            Read installation and limitations
+          </a>
+        </div>
+      </section>
       <div className="two-columns prose">
         <section>
           <h2>Up and running.</h2>
