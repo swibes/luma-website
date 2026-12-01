@@ -68,10 +68,10 @@ export function Downloads() {
         <div>
           <img src={asset('brand/luma-cat.svg')} width="62" height="62" alt="" />
           <h2>Luma for After Effects</h2>
-          <p>Public preview · Windows · After Effects 2025</p>
+          <p>Public preview · Windows · After Effects 2022–2027</p>
           <a
             className="button primary"
-            href={`${import.meta.env.BASE_URL}downloads/luma-ae-0.1.0-preview-windows-ae2025.zip`}
+            href={`${import.meta.env.BASE_URL}downloads/luma-ae-0.1.1-preview-windows-ae2022-2027.zip`}
             download
           >
             <Download size={17} /> Download preview

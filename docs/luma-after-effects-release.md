@@ -1,6 +1,6 @@
 # Luma for After Effects — public preview
 
-Luma for After Effects 0.1.0 is available as a Windows ZIP preview for After Effects 2025 (25.x).
+Luma for After Effects 0.1.1 is available as a Windows ZIP preview declaring support for After Effects 2022–2027 (22.x–27.x).
 
 ## Download
 
@@ -20,7 +20,7 @@ Use only if you are comfortable running the included setup script and enabling d
 - Local download history, favorites, and reimport.
 - Project timer and Luma appearance presets.
 
-The owner has confirmed downloading and importing in After Effects. Broader compatibility and performance testing remain pending.
+The owner has confirmed downloading and importing in After Effects. The extension manifest now supports hosts 22.0 through 27.9 and requires CEP 11 or later. Only the developer's installed After Effects version has been directly verified; users should report any host-specific issues. Broader compatibility and performance testing remain pending.
 
 ## Known limitations
 

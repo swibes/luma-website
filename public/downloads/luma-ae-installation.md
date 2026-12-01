@@ -1,6 +1,6 @@
-# Luma for After Effects 0.1.0 — public preview installation
+# Luma for After Effects 0.1.1 — public preview installation
 
-Windows, After Effects 2025 (25.x). This is an unsigned preview for users comfortable running a setup script. It is not a signed ZXP installer and it enables CEP developer mode for your Windows account.
+Windows, After Effects 2022–2027 (22.x–27.x). The extension declares support for these host versions and uses CEP 11 or newer. It has only been host-tested on the developer's installed After Effects version; the other versions need confirmation by users. This is an unsigned preview for users comfortable running a setup script. It is not a signed ZXP installer and it enables CEP developer mode for your Windows account.
 
 ## Current preview
 
@@ -10,7 +10,7 @@ Windows, After Effects 2025 (25.x). This is an unsigned preview for users comfor
 
    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-dev.ps1
 
-   This enables CEP 12 developer mode for your Windows account to load the unsigned panel. The PowerShell policy override applies only to this invocation.
+   This enables CEP 11 and 12 developer mode for your Windows account to load the unsigned panel. The PowerShell policy override applies only to this invocation.
 4. Restart AE. Open Window > Extensions > Luma for After Effects.
 5. Under Settings > Downloads & engine, select the official Luma 2.1.4 executable and a permanent media folder. The executable must match the supported release. The standalone interface need not be running.
 6. In Media, paste a link, choose quality and import destination, then Download and import.
@@ -27,6 +27,8 @@ Close AE. Open %APPDATA%\Adobe\CEP\extensions in File Explorer and delete only t
 
 If you enabled developer mode only for Luma, restore CEP signature checking with:
 
+    reg delete HKCU\Software\Adobe\CSXS.11 /v PlayerDebugMode /f
+    reg delete HKCU\Software\Adobe\CSXS.11 /v PlayerDebugMode /f
     reg delete HKCU\Software\Adobe\CSXS.12 /v PlayerDebugMode /f
 
 Other unsigned CEP development panels may require that setting; retain it if you still use them.
@@ -37,7 +39,7 @@ This preview does not use the ZXP/UXP Installer. The fact that the extension app
 
 ## Known limits
 
-Current tools include seven quick layer types and five effects. Active-time estimation observes panel activity only. Deferred imports require the Import waiting media button. The library shows up to 50 search matches. Rendering blocks new downloads but does not suspend encoding already in progress. Supported-host declarations currently cover AE 2025 only. Do not promise all features from the development specification in release copy.
+Current tools include seven quick layer types and five effects. Active-time estimation observes panel activity only. Deferred imports require the Import waiting media button. The library shows up to 50 search matches. Rendering blocks new downloads but does not suspend encoding already in progress. Host compatibility is declared for AE 2022–2027, but only the developer's installed host has been directly tested. Do not promise all features from the development specification in release copy.
 
 ## Signing a public package (publisher machine)
 
@@ -47,4 +49,4 @@ Example command for a future verified ZXP:
 
     powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\sign-zxp.ps1 -Certificate "D:\private\publisher.p12" -Tool "D:\tools\ZXPSignCmd.exe"
 
-The script prompts for the certificate password without echoing it, signs a clean staging copy, verifies the ZXP, and prints its SHA-256 checksum. The resulting file is dist\Luma-After-Effects-0.1.0.zxp. A self-signed certificate signs the package but does not establish a publicly trusted publisher identity. Adobe notes signature validation changes in recent CEP versions; install and test on a clean machine with developer mode disabled before public distribution.
+The script prompts for the certificate password without echoing it, signs a clean staging copy, verifies the ZXP, and prints its SHA-256 checksum. A self-signed certificate signs the package but does not establish a publicly trusted publisher identity. Adobe notes signature validation changes in recent CEP versions; install and test on a clean machine with developer mode disabled before public distribution.
