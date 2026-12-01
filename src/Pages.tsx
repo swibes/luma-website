@@ -76,7 +76,7 @@ export function Downloads() {
           >
             <Download size={17} /> Download preview
           </a>
-          <p className="caption">Version 0.1.0 · ZIP setup · Not a signed ZXP</p>
+          <p className="caption">Version 0.1.1 · ZIP setup · Not a signed ZXP</p>
         </div>
         <div className="download-details">
           <h3>Before installing</h3>
