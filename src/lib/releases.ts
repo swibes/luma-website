@@ -33,6 +33,8 @@ export function parseReleases(input: unknown): Release[] {
     .map((r) => ({
       ...r,
       body: typeof r.body === 'string' ? r.body : '',
+      // Malformed entries are dropped here so nothing later has to guard against them.
+      assets: r.assets.filter((a) => !!a && typeof a === 'object' && typeof a.name === 'string'),
       name: typeof r.name === 'string' ? r.name : r.tag_name,
     }))
     .sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at));
@@ -119,11 +121,12 @@ export interface Loaded {
   error: string;
 }
 // Fresh cache: no request. Otherwise fetch; on failure fall back to any cached copy and say so.
-export async function loadReleases(
-  storage: Storage | undefined = globalThis.localStorage,
-): Promise<Loaded> {
+export async function loadReleases(given?: Storage): Promise<Loaded> {
   let cached: Release[] = [];
+  let storage: Storage | undefined;
   try {
+    // Reading localStorage itself throws when the browser blocks storage.
+    storage = given ?? globalThis.localStorage;
     const raw = JSON.parse(storage?.getItem(config.cacheKey) || 'null');
     if (raw) {
       cached = parseReleases(raw.data);

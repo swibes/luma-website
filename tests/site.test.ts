@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { config } from '../src/config';
 import { renderNotes } from '../src/lib/notes';
-import { loadReleases, versionAtLeast, windowsAsset, type Release } from '../src/lib/releases';
+import { loadReleases, parseReleases, versionAtLeast, windowsAsset, type Release } from '../src/lib/releases';
 
 const release = (tag: string, names: string[]): Release => ({
   id: 1,
@@ -117,5 +117,17 @@ describe('release cache', () => {
       },
     } as unknown as Storage;
     expect((await loadReleases(broken)).releases).toEqual([]);
+  });
+  it('still asks GitHub when the browser blocks localStorage itself', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => data }));
+    const spy = vi.spyOn(globalThis, 'localStorage', 'get').mockImplementation(() => {
+      throw new Error('SecurityError');
+    });
+    expect((await loadReleases()).releases[0].tag_name).toBe('v2.1.4');
+    spy.mockRestore();
+  });
+  it('drops malformed assets', () => {
+    const [r] = parseReleases([{ ...data[0], assets: [null, 7, { name: 'Luma.exe' }] }]);
+    expect(r.assets.map((a) => a.name)).toEqual(['Luma.exe']);
   });
 });

@@ -37,7 +37,11 @@ export function setTheme(theme: string, animate = true) {
   for (const img of $$<HTMLImageElement>('img[data-shot]')) {
     const url = shotUrl(theme, img.dataset.shot!);
     img.alt = img.alt.replace(/in the \w+ theme/, `in the ${NAMES[theme]} theme`);
-    if (img.getAttribute('src') === url) continue;
+    img.dataset.want = url; // an earlier theme's image that arrives late is then ignored
+    if (img.getAttribute('src') === url) {
+      img.classList.remove('fading');
+      continue;
+    }
     // A loaded screenshot fades to the new one once it has arrived; one not loaded yet just changes.
     if (!animate || !img.complete || !img.naturalWidth) {
       img.src = url;
@@ -46,6 +50,7 @@ export function setTheme(theme: string, animate = true) {
     img.classList.add('fading');
     const next = new Image();
     next.onload = next.onerror = () => {
+      if (img.dataset.want !== url) return; // a newer theme was picked meanwhile
       img.src = url;
       img.classList.remove('fading');
     };
@@ -60,6 +65,11 @@ export function setTheme(theme: string, animate = true) {
 document.addEventListener('click', (e) => {
   const b = (e.target as Element).closest<HTMLElement>('[data-pick]');
   if (b) setTheme(b.dataset.pick!);
+  // The 404 page has a <base>, so "#main" would resolve to the home page; focus main directly instead.
+  if ((e.target as Element).closest('.skip')) {
+    e.preventDefault();
+    $<HTMLElement>('#main')?.focus();
+  }
 });
 let saved = 'obsidian';
 try {
@@ -165,7 +175,8 @@ function fill(releases: Release[], error: string) {
   for (const e of $$('[data-download-meta]'))
     if (main)
       e.textContent = `Luma ${version} · ${main.name.endsWith('.exe') && /Setup/i.test(main.name) ? 'installer' : main.name.endsWith('.zip') ? 'portable ZIP' : 'Luma.exe'} · ${formatSize(main.size)}`;
-  for (const e of $$('[data-upcoming]')) e.hidden = !(upcoming && latest);
+  // Without release data 3.0 is still unreleased as far as this page can tell.
+  for (const e of $$('[data-upcoming]')) e.hidden = !upcoming;
   for (const e of $$('[data-released]')) e.hidden = upcoming;
   for (const [sel, asset] of [
     ['[data-installer]', installer],
