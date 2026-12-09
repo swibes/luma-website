@@ -2,10 +2,10 @@
 
 ## Automated
 
-- `npm.cmd test`: 19 tests (release selection for 3.0 and older names, untrusted URLs, other versions, drafts and prereleases, cache and fallback, version comparison, safe release notes).
+- `npm.cmd test`: 21 tests (release selection for 3.0 and older names, untrusted URLs, other versions, drafts and prereleases, cache and fallback, version comparison, safe release notes).
 - `npm.cmd run build`: type-check and build, at `/` and with `BASE_PATH=/luma-website/`.
 
-## Browser (Playwright with Microsoft Edge, `D:\Luma\_phase8-work\site_check.cjs`, served by `vite preview`)
+## Browser (a Playwright script with Microsoft Edge, kept in the development workspace, against `vite preview`)
 
 - Every page at 390, 768 and 1440 px: one h1, title and description, no horizontal overflow, alt text and sizes on every image, no broken images, named controls, no skipped heading levels.
 - All five themes: every screenshot with `data-shot` switches to that theme; the choice is kept on other pages and after a reload.
