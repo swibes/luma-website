@@ -32,7 +32,7 @@ The build is in `dist/`. Preview serves that build locally. Do not open index.ht
 - `public/shots/<theme>/*.webp`: real captures of Luma 3.0 in each theme; `public/shots/ae-*.webp`: the After Effects panel. Images with `data-shot` follow the chosen theme.
 - `public/assets/brand/`: official brand assets.
 
-Product claims were checked against the Luma 3.0.0 / Lyra 1.1.0 / Luma for After Effects 1.0.0 source. Recheck them when those versions change.
+Product claims were checked against the Luma 3.0.1 / Lyra 1.1.0 / Luma for After Effects 1.1.0 source. Recheck them when those versions change.
 
 The chosen theme is stored in localStorage (`luma-site-theme`) and applied before the first paint. Old `#/page` links redirect to the matching page.
 
