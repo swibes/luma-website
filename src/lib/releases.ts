@@ -59,9 +59,12 @@ export function validDownload(url: string, tag: string): boolean {
     return false;
   }
 }
-export function windowsAsset(release?: Release): ReleaseAsset | undefined {
+export function windowsAsset(
+  release?: Release,
+  patterns: RegExp[] = config.windowsPatterns,
+): ReleaseAsset | undefined {
   if (!release || release.draft || release.prerelease) return;
-  for (const pattern of config.windowsPatterns) {
+  for (const pattern of patterns) {
     const found = release.assets.find(
       (a) =>
         !!a &&
@@ -99,4 +102,56 @@ export async function fetchReleases(signal?: AbortSignal) {
         : 'GitHub releases are temporarily unavailable.',
     );
   return parseReleases(await response.json());
+}
+
+// Compares dotted versions such as "v2.1.4" and "3.0.0".
+export function versionAtLeast(tag: string, wanted: string): boolean {
+  const a = tag.replace(/^v/, '').split('.').map(Number),
+    b = wanted.split('.').map(Number);
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    const d = (a[i] || 0) - (b[i] || 0);
+    if (d) return d > 0;
+  }
+  return true;
+}
+export interface Loaded {
+  releases: Release[];
+  error: string;
+}
+// Fresh cache: no request. Otherwise fetch; on failure fall back to any cached copy and say so.
+export async function loadReleases(
+  storage: Storage | undefined = globalThis.localStorage,
+): Promise<Loaded> {
+  let cached: Release[] = [];
+  try {
+    const raw = JSON.parse(storage?.getItem(config.cacheKey) || 'null');
+    if (raw) {
+      cached = parseReleases(raw.data);
+      const age = Date.now() - raw.time;
+      if (cached.length && Number.isFinite(age) && age >= 0 && age < config.cacheMs)
+        return { releases: cached, error: '' };
+    }
+  } catch {
+    /* Storage may be unavailable or corrupt. */
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 10000);
+  try {
+    const releases = await fetchReleases(controller.signal);
+    try {
+      storage?.setItem(config.cacheKey, JSON.stringify({ time: Date.now(), data: releases }));
+    } catch {
+      /* optional cache */
+    }
+    return { releases, error: '' };
+  } catch {
+    return {
+      releases: cached,
+      error: cached.length
+        ? 'Showing saved release information. GitHub could not be reached.'
+        : 'Could not reach GitHub. Download from the official releases page.',
+    };
+  } finally {
+    clearTimeout(timer);
+  }
 }

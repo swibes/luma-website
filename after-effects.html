@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- @head -->
+    <title>Luma for After Effects 1.0: install the panel</title>
+    <meta
+      name="description"
+      content="Install Luma for After Effects from Luma's Extensions page: a signed panel for After Effects 2025 on Windows that downloads clips straight into your project, adds quick layers and effects, and times your editing."
+    />
+    <link rel="canonical" href="https://lumadesktop.com/after-effects.html" />
+    <meta property="og:title" content="Luma for After Effects 1.0" />
+    <meta
+      property="og:description"
+      content="A panel for After Effects 2025 that downloads clips straight into your project."
+    />
+    <meta property="og:image" content="https://lumadesktop.com/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <!-- @header -->
+    <main id="main" tabindex="-1" class="wrap page">
+      <p class="status">
+        <i></i><span>Luma for After Effects 1.0.0 · After Effects 2025 on Windows</span>
+      </p>
+      <h1>Install the After Effects panel</h1>
+      <p class="sub">
+        It takes about two minutes, from Luma's Extensions page. No developer mode, no registry
+        changes, no scripts to run.
+      </p>
+
+      <h2 class="sr-only">Five steps</h2>
+      <div class="guide">
+        <ol class="guide-steps">
+          <li>
+            <div>
+              <h3>Install Luma 3.0</h3>
+              <p><a href="download.html">Download Luma</a> for Windows and open it once.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Close After Effects</h3>
+              <p>It keeps the panel's files open while it runs.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Open Extensions in Luma</h3>
+              <p>
+                Find Luma for After Effects and choose Install. Luma checks the package's signature
+                before copying it.
+              </p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Open the panel</h3>
+              <p>
+                Start After Effects 2025 and choose Window › Extensions › Luma for After Effects.
+              </p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Check the engine</h3>
+              <p>
+                Settings in the panel shows which Luma it uses. Choose Change Luma if you keep Luma
+                somewhere else.
+              </p>
+            </div>
+          </li>
+        </ol>
+        <figure class="sticky" style="margin: 0">
+          <div class="window">
+            <img
+              class="shot"
+              data-shot="extensions"
+              src="/shots/obsidian/extensions.webp"
+              width="1440"
+              height="620"
+              alt="Luma's Extensions page in the Obsidian theme, with the Install button for Luma for After Effects"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="cap">Step 3: the After Effects row in Extensions</figcaption>
+        </figure>
+      </div>
+
+      <section class="band" aria-labelledby="tabs-h">
+        <h2 id="tabs-h">What the panel does</h2>
+        <div class="panels">
+          <figure>
+            <img
+              src="/shots/ae-get.webp"
+              width="560"
+              height="1120"
+              alt="The panel's Get tab: link field, destination, format and quality"
+              loading="lazy"
+            />
+            <figcaption>
+              <b>Get</b>Paste a link and choose Project, Comp or File only. Luma saves an
+              editor-ready H.264 MP4 or ProRes MOV and imports it at the playhead.
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="/shots/ae-layers.webp"
+              width="560"
+              height="1120"
+              alt="The panel's Layers tab with seven quick layers"
+              loading="lazy"
+            />
+            <figcaption>
+              <b>Layers</b>Seven quick layers in the active comp: adjustment, text, solid, shape,
+              null, camera and light.
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="/shots/ae-fx.webp"
+              width="760"
+              height="1280"
+              alt="The panel's FX tab with effects and utilities"
+              loading="lazy"
+            />
+            <figcaption>
+              <b>FX</b>Gaussian Blur, Glow, Tint, Fill and Exposure, plus fit to comp, centre
+              anchor, sequence, precompose and trim. Each is one Undo step.
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="/shots/ae-library.webp"
+              width="560"
+              height="1120"
+              alt="The panel's Library tab listing saved clips"
+              loading="lazy"
+            />
+            <figcaption>
+              <b>Library</b>Everything the panel saved, ready to import again.
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="/shots/ae-settings.webp"
+              width="560"
+              height="1120"
+              alt="The panel's Settings tab: themes, download folder and the editing timer"
+              loading="lazy"
+            />
+            <figcaption>
+              <b>Settings</b>Themes, download folder, and the editing timer: pause, reset or turn it
+              off.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="band dl" aria-labelledby="notes-h">
+        <div>
+          <h2 id="notes-h">How it works</h2>
+          <ul class="list">
+            <li>
+              Luma can stay closed. The panel runs Luma's download engine by itself, at low
+              priority, after checking that the engine is a signed Luma build.
+            </li>
+            <li>
+              Update, repair or uninstall from the same row in Extensions. Your downloads and the
+              panel's history stay.
+            </li>
+            <li>The package is signed. No developer mode and no registry changes.</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Limits</h2>
+          <ul class="list">
+            <li>
+              Windows only. Tested on After Effects 2025 (25.x); other versions are not supported
+              yet.
+            </li>
+            <li>
+              One download at a time. A download can't start while After Effects renders; start it
+              when the render is done.
+            </li>
+            <li>
+              The panel does not use cookies imported in Luma. Videos that need a sign-in download
+              in Luma itself.
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+    <!-- @footer -->
+  </body>
+</html>

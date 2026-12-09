@@ -1,6 +1,6 @@
 # Luma website
 
-Official website project for Luma by swibes. React, TypeScript, Vite, Tailwind CSS, Motion and Lucide. This project is independent of the desktop application.
+Official website project for Luma by swibes: plain HTML pages, one CSS file and one small TypeScript module, built with Vite. No framework and no runtime dependencies. This project is independent of the desktop application.
 
 ## Run on Windows
 
@@ -23,35 +23,38 @@ The build is in `dist/`. Preview serves that build locally. Do not open index.ht
 
 ## Maintain
 
-- `src/config.ts`: official repository, download allowlist, cache lifetime.
-- `src/lib/`: GitHub response validation, selection and caching.
-- `src/components/`: navigation, previews and reusable UI.
-- `src/Home.tsx`, `src/Pages.tsx`, `src/Changelog.tsx`: site content. Changelog loads separately so its Markdown renderer is not downloaded for other secondary pages.
-- `src/styles.css`: responsive design and reduced-motion rules.
-- `public/assets/brand/`: official public release assets.
-- `public/assets/screenshots/`: reserved for approved real screenshots.
+- One HTML file per page at the root (`index`, `features`, `download`, `after-effects`, `lyra`, `changelog`, `support`, `privacy`, `404`). Every page is complete without JavaScript.
+- `partials/`: the shared head, header and footer. Vite inserts them where a page says `<!-- @head -->`, `<!-- @header -->` or `<!-- @footer -->`.
+- `src/site.css`: the whole design, the five themes (`[data-theme]`) and the responsive and reduced-motion rules.
+- `src/site.ts`: theme switching and memory, the phone menu, the home tour, FAQ search, and filling in release information.
+- `src/config.ts`: official repository, download file patterns, cache lifetime, and `upcomingVersion`.
+- `src/lib/releases.ts`: GitHub response validation, selection and caching. `src/lib/notes.ts`: safe rendering of release notes.
+- `public/shots/<theme>/*.webp`: real captures of Luma 3.0 in each theme; `public/shots/ae-*.webp`: the After Effects panel. Images with `data-shot` follow the chosen theme.
+- `public/assets/brand/`: official brand assets.
 
-Content was checked against the public Luma 2.1.4 / Lyra 1.0.0 release source. Recheck product claims when those versions change. Dynamic release metadata does not automatically change editorial product claims.
+Product claims were checked against the Luma 3.0.0 / Lyra 1.1.0 / Luma for After Effects 1.0.0 source. Recheck them when those versions change.
 
-The current product previews are labeled illustrations, not screenshots. To replace the hero, add an approved WebP or PNG under `public/assets/screenshots/` and set `productAssets.hero` in `src/product-assets.ts` with its relative asset path, descriptive alt text, exact width and height, and caption. For example: `{ path: 'screenshots/home.webp', alt: 'Luma home in the Classic layout', width: 1600, height: 1000, caption: 'Luma 2.1.4 · Classic layout' }`. Use the actual image dimensions. A missing image falls back to the labeled illustration. The theme previews remain illustrations until individually replaced with authentic captures. Never copy profiles, cookie files, private media or personal portraits into public assets.
+The chosen theme is stored in localStorage (`luma-site-theme`) and applied before the first paint. Old `#/page` links redirect to the matching page.
 
 ## GitHub releases
 
-The browser requests up to 100 public releases without a token. Drafts are excluded; prereleases are labeled and excluded from the main download. Windows ZIP is preferred over EXE. Asset names, versions, upload state, size and official HTTPS destination are checked. Source archives and Lyra packages cannot become the Windows download. Unknown future naming conventions fall back to GitHub Releases until config is updated.
+The browser requests up to 100 public releases without a token. Drafts are excluded; prereleases are labeled and never the main download. The installer (`Luma-Setup-<v>.exe`) comes first, then the portable ZIP (`Luma-<v>-portable.zip`, or the older `Luma-<v>-Windows.zip`), then `Luma.exe`. Asset names, versions, upload state, size and official HTTPS destination are checked. Unknown naming falls back to GitHub Releases.
 
-Release metadata is cached in localStorage for 15 minutes. Network failure shows a message on release pages and directs downloads to GitHub. Markdown is rendered without raw HTML or external images. Never put a GitHub token in a VITE variable.
+While `upcomingVersion` (3.0.0) is newer than the newest published release, the site keeps every download on the published release and says that 3.0 is coming. Nothing links to an unreleased file. Once v3.0.0 is published with its files, the buttons switch to it with no code change.
+
+Release metadata is cached in localStorage for 15 minutes; if GitHub can't be reached, the saved copy is shown with a note. Release notes are rendered as text, with no HTML, images or links. Never put a GitHub token in a VITE variable.
 
 ## Publish using your GitHub account
 
-Create a new public GitHub repository named `luma-website` under your swibes account. From this project folder, run `git init`, `git add .`, `git commit -m "Prepare Luma website"`, `git branch -M main`, `git remote add origin https://github.com/swibes/luma-website.git`, and `git push -u origin main`. In GitHub, open Settings → Pages and choose GitHub Actions as the build source. Then open Actions → Deploy website → Run workflow. The included manual workflow runs tests and builds before publishing. Hash routes support static hosting.
+Create a new public GitHub repository named `luma-website` under your swibes account. From this project folder, run `git init`, `git add .`, `git commit -m "Prepare Luma website"`, `git branch -M main`, `git remote add origin https://github.com/swibes/luma-website.git`, and `git push -u origin main`. In GitHub, open Settings → Pages and choose GitHub Actions as the build source. Then open Actions → Deploy website → Run workflow. The included manual workflow runs tests and builds before publishing.
 
 The project includes `public/CNAME` for `lumadesktop.com`; Vite copies it into the deployment output. In GitHub Settings → Pages, set the custom domain to `lumadesktop.com` and enable Enforce HTTPS when the certificate is ready. Set repository variable `BASE_PATH` to `/` under Settings → Secrets and variables → Actions → Variables. In Namecheap, Advanced DNS, add A records for host `@` to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, and `185.199.111.153`. Add CNAME host `www` pointing to `swibes.github.io`. Remove conflicting `@`/`www` A, AAAA, or URL redirect records first. DNS propagation and HTTPS certificate issuance can take time.
 
-Before publishing, set absolute Open Graph image and canonical URLs for the approved domain in index.html. No domain is assumed in this local project.
+Canonical and Open Graph URLs assume `https://lumadesktop.com/`. Change them on every page if the domain changes.
 
 ## Verification
 
-Automated release tests cover stable selection, drafts/prereleases, malformed data, unrelated/source/old assets, untrusted destinations and API failures. Production compilation checks TypeScript. Browser verification must include desktop and mobile navigation, FAQ search, theme switches, keyboard focus, reduced motion and an offline reload. Current illustrations should be replaced with approved product captures before treating the visual presentation as final.
+`npm.cmd test` covers release selection (installer, portable, old ZIPs, drafts, prereleases, untrusted destinations, other versions), the cache and its fallback, version comparison and safe release notes. `npm.cmd run build` type-checks. A Playwright check in the development workspace covers every page at 390, 768 and 1440 px, all five themes, theme memory, the tour, menu and FAQ by keyboard, the release states before and after 3.0, and the pages without JavaScript. See VERIFICATION.md.
 
 ## Provenance
 

@@ -1,29 +1,369 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#09090f" />
+    <!-- @head -->
+    <script>
+      // Links from the earlier site (#/downloads and so on) open the matching page.
+      (function () {
+        var m = location.hash.match(
+          /^#\/(downloads|download|lyra|after-effects|changelog|support|privacy)\b/,
+        );
+        if (m) location.replace((m[1] === 'downloads' ? 'download' : m[1]) + '.html');
+      })();
+    </script>
+    <title>Luma 3.0: download, edit and take apart video and audio on Windows</title>
     <meta
       name="description"
-      content="Luma by swibes. Download, convert, organize and edit your media. A customizable Windows desktop toolkit with optional Lyra Audio Lab."
+      content="Luma is a free media workspace for Windows. Save video and audio from the sites you use, trim and convert it, take songs apart with Lyra Audio Lab, and send clips straight into After Effects."
     />
-    <meta property="og:title" content="Luma — Your media, in one place." />
-    <meta
-      property="og:description"
-      content="A customizable media toolkit for Windows, developed by swibes."
-    />
+    <link rel="canonical" href="https://lumadesktop.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://lumadesktop.com/" />
-    <link rel="canonical" href="https://lumadesktop.com/" />
-    <meta property="og:image" content="https://lumadesktop.com/assets/brand/luma-icon.png" />
-    <meta name="twitter:card" content="summary" />
-    <link rel="icon" href="https://lumadesktop.com/assets/brand/luma-icon.png" />
-    <title>Luma — Your media, in one place.</title>
+    <meta property="og:title" content="Luma 3.0 for Windows" />
+    <meta
+      property="og:description"
+      content="Save video and audio, trim and convert it, take songs apart with Lyra Audio Lab, and send clips into After Effects."
+    />
+    <meta property="og:image" content="https://lumadesktop.com/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Luma",
+        "operatingSystem": "Windows",
+        "applicationCategory": "MultimediaApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "name": "swibes", "url": "https://github.com/swibes" },
+        "url": "https://lumadesktop.com/",
+        "downloadUrl": "https://github.com/swibes/Luma/releases"
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <!-- @header -->
+    <main id="main" tabindex="-1">
+      <div class="wrap hero">
+        <div>
+          <p class="status"><i></i><span data-status>Luma 3.0</span></p>
+          <h1>Download it, edit it, take it apart</h1>
+          <p class="lede">
+            Luma saves video and audio from YouTube, TikTok, X, Twitch, Vimeo and more, then trims,
+            converts and organises it. Lyra Audio Lab separates vocals from music. A panel brings it
+            all straight into After Effects.
+          </p>
+          <div class="actions">
+            <a class="btn primary big" href="https://github.com/swibes/Luma/releases" data-download>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true"
+              >
+                <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" />
+              </svg>
+              Download for Windows
+            </a>
+            <a class="btn quiet big" href="features.html">See every tool</a>
+          </div>
+          <p class="meta" data-download-meta>Free, for Windows</p>
+        </div>
+        <div class="window hero-shot">
+          <img
+            class="shot"
+            data-shot="home"
+            src="/shots/obsidian/home.webp"
+            width="1440"
+            height="718"
+            alt="Luma's Home page in the Obsidian theme: a link field, recent downloads and the week's saves"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+
+      <section class="wrap band" aria-labelledby="new-h">
+        <h2 id="new-h">New in Luma 3.0</h2>
+        <p class="sub">
+          A rebuilt Luma. Your files, settings, themes and AI models carry over when you update.
+        </p>
+        <ul class="new">
+          <li>
+            <h3>A calmer look</h3>
+            <p>
+              Obsidian, the new default theme, one layout on every page, and <kbd>Ctrl</kbd>
+              <kbd>K</kbd> to jump anywhere.
+            </p>
+          </li>
+          <li>
+            <h3>Faster where it counts</h3>
+            <p>
+              Starts sooner, and a large library opens in a fifth of a second instead of a second
+              and a half.
+            </p>
+          </li>
+          <li>
+            <h3>Lyra Audio Lab 1.1</h3>
+            <p>
+              Pick a task and Lyra walks you through it. With Luma 3.0, separation on the processor
+              is 2.3 times faster.
+            </p>
+          </li>
+          <li>
+            <h3>Luma for After Effects</h3>
+            <p>
+              A panel that downloads straight into your project. It installs from Luma in one click.
+            </p>
+          </li>
+        </ul>
+        <p class="meta"><a href="changelog.html">Everything that changed</a></p>
+      </section>
+
+      <section class="wrap band" aria-labelledby="tour-h">
+        <h2 id="tour-h">From a link to your timeline</h2>
+        <p class="sub">Four steps, all on your own computer.</p>
+        <div class="tour">
+          <div class="steps" role="tablist" aria-label="Steps" aria-orientation="vertical">
+            <button
+              role="tab"
+              id="tab-home"
+              aria-selected="true"
+              aria-controls="tour-img"
+              data-shot="home"
+              data-cap="Home: paste a link and press Fetch"
+            >
+              <b>Paste a link</b
+              ><span>Luma reads the title, length and the qualities on offer.</span>
+            </button>
+            <button
+              role="tab"
+              id="tab-queue"
+              aria-selected="false"
+              tabindex="-1"
+              aria-controls="tour-img"
+              data-shot="queue"
+              data-cap="Queue: pause, retry and reorder"
+            >
+              <b>Queue it</b
+              ><span>Batch links, profiles and schedules. Pause and resume any time.</span>
+            </button>
+            <button
+              role="tab"
+              id="tab-converter"
+              aria-selected="false"
+              tabindex="-1"
+              aria-controls="tour-img"
+              data-shot="converter"
+              data-cap="Converter: images, songs and videos to another format"
+            >
+              <b>Shape it</b
+              ><span>Trim, crop, change speed or convert to the format your editor wants.</span>
+            </button>
+            <button
+              role="tab"
+              id="tab-library"
+              aria-selected="false"
+              tabindex="-1"
+              aria-controls="tour-img"
+              data-shot="library"
+              data-cap="Luma Library: everything you saved"
+            >
+              <b>Keep it</b><span>Search, tag and preview everything you saved.</span>
+            </button>
+          </div>
+          <figure style="margin: 0">
+            <div class="window">
+              <img
+                class="shot"
+                id="tour-img"
+                role="tabpanel"
+                aria-labelledby="tab-home"
+                data-shot="home"
+                src="/shots/obsidian/home.webp"
+                width="1440"
+                height="718"
+                alt="Home: paste a link and press Fetch in the Obsidian theme"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="cap" id="tour-cap">Home: paste a link and press Fetch</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="wrap band split" aria-labelledby="lyra-h">
+        <div class="window">
+          <img
+            class="shot"
+            data-shot="lyra"
+            src="/shots/obsidian/lyra.webp"
+            width="1440"
+            height="662"
+            alt="Lyra Audio Lab's home in the Obsidian theme: six tasks, recent projects and AI setup"
+            loading="lazy"
+          />
+        </div>
+        <div>
+          <h2 id="lyra-h">Lyra Audio Lab takes songs apart</h2>
+          <p class="sub" style="margin-bottom: 0">
+            Pick a task and Lyra walks you through it. Your original file is never changed. The AI
+            tasks need a model you install once; everything else works without one, on any PC.
+          </p>
+          <ul class="tasks">
+            <li>
+              <h3>Separate vocals and music</h3>
+              <p>A clean vocal and an instrumental from one song</p>
+              <span class="tag">Uses AI</span>
+            </li>
+            <li>
+              <h3>Split lead and backing vocals</h3>
+              <p>Lead voice, harmonies and the music as three tracks</p>
+              <span class="tag">Uses AI, experimental</span>
+            </li>
+            <li>
+              <h3>Mix tracks you already have</h3>
+              <p>Line up to 16 separate stems and balance them</p>
+            </li>
+            <li>
+              <h3>Clean up a recording</h3>
+              <p>Reduce hiss, even out loudness, adjust tone and speed</p>
+            </li>
+          </ul>
+          <a class="btn quiet" href="lyra.html">More about Lyra</a>
+        </div>
+      </section>
+
+      <section class="wrap band" aria-labelledby="ae-h">
+        <h2 id="ae-h">A Luma panel inside After Effects</h2>
+        <p class="sub">
+          Paste a link in the panel and the clip lands in your project or at the playhead, already
+          encoded for editing. Luma itself can stay closed.
+        </p>
+        <div class="panels">
+          <figure>
+            <img
+              src="/shots/ae-get.webp"
+              width="560"
+              height="1120"
+              alt="The panel's Get tab: link field, destination, format and quality"
+              loading="lazy"
+            />
+            <figcaption><b>Get</b>Paste a link and choose Project, Comp or File only.</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="/shots/ae-layers.webp"
+              width="560"
+              height="1120"
+              alt="The panel's Layers tab with seven quick layers"
+              loading="lazy"
+            />
+            <figcaption>
+              <b>Layers</b>Adjustment, text, solid, shape, null, camera and light.
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="/shots/ae-fx.webp"
+              width="760"
+              height="1280"
+              alt="The panel's FX tab with effects and utilities"
+              loading="lazy"
+            />
+            <figcaption>
+              <b>FX</b>Blur, glow, tint, fill and exposure, each one Undo step.
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="/shots/ae-library.webp"
+              width="560"
+              height="1120"
+              alt="The panel's Library tab listing saved clips"
+              loading="lazy"
+            />
+            <figcaption>
+              <b>Library</b>Everything the panel saved, ready to import again.
+            </figcaption>
+          </figure>
+        </div>
+        <p class="cap">
+          The panel keeps its own look inside After Effects, whatever theme you pick here.
+        </p>
+        <div class="facts">
+          <div>
+            <h3>Installs from Luma</h3>
+            <p>One click in Extensions. No developer mode, no registry edits.</p>
+          </div>
+          <div>
+            <h3>Stays out of the way</h3>
+            <p>Runs Luma's download engine at low priority, never during a render.</p>
+          </div>
+          <div>
+            <h3>Editing timer</h3>
+            <p>Counts your active time. Pause, reset or turn it off.</p>
+          </div>
+          <div>
+            <h3>After Effects 2025</h3>
+            <p>On Windows. Other versions are not supported yet.</p>
+          </div>
+        </div>
+        <p style="margin-top: 28px">
+          <a class="btn quiet" href="after-effects.html">Installation guide</a>
+        </p>
+      </section>
+
+      <section class="wrap band" aria-labelledby="th-h">
+        <h2 id="th-h">Luma's themes, on this page too</h2>
+        <p class="sub">
+          Pick one here or at the top and the site takes its colour. In Luma there are more, plus
+          your own accent colour, background images and video, and three layouts.
+        </p>
+        <div class="themes" role="group" aria-label="Theme">
+          <button type="button" data-pick="obsidian" aria-pressed="true">
+            <i style="background: #8f7cff"></i>Obsidian
+          </button>
+          <button type="button" data-pick="berry" aria-pressed="false">
+            <i style="background: #e0679c"></i>Berry
+          </button>
+          <button type="button" data-pick="forest" aria-pressed="false">
+            <i style="background: #4fb286"></i>Forest
+          </button>
+          <button type="button" data-pick="ocean" aria-pressed="false">
+            <i style="background: #3fa3d9"></i>Ocean
+          </button>
+          <button type="button" data-pick="cloud" aria-pressed="false">
+            <i style="background: #8288f2"></i>Cloud
+          </button>
+        </div>
+        <figure style="margin: 0">
+          <div class="window">
+            <img
+              class="shot"
+              data-shot="extensions"
+              src="/shots/obsidian/extensions.webp"
+              width="1440"
+              height="620"
+              alt="Luma's Extensions page in the Obsidian theme, with Lyra Audio Lab and Luma for After Effects"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="cap">
+            Extensions, where Lyra and the After Effects panel install
+          </figcaption>
+        </figure>
+      </section>
+
+      <div class="wrap">
+        <div class="cta">
+          <div>
+            <h2>Free, for Windows</h2>
+            <p>No account needed, no ads.</p>
+          </div>
+          <a class="btn primary big" href="download.html">Download Luma</a>
+        </div>
+      </div>
+    </main>
+    <!-- @footer -->
   </body>
 </html>
-

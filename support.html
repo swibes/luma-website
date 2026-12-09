@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- @head -->
+    <title>Luma support: installing, updating, Lyra and the After Effects panel</title>
+    <meta
+      name="description"
+      content="Answers about installing and updating Luma, failed downloads, cookies, antivirus warnings, Lyra Audio Lab, GPUs and the After Effects panel."
+    />
+    <link rel="canonical" href="https://lumadesktop.com/support.html" />
+    <meta property="og:title" content="Luma support" />
+    <meta
+      property="og:description"
+      content="Answers about installing, updating, Lyra and the After Effects panel."
+    />
+    <meta property="og:image" content="https://lumadesktop.com/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <!-- @header -->
+    <main id="main" tabindex="-1" class="wrap page">
+      <h1>Support</h1>
+      <p class="sub">
+        Common questions first. If yours isn't here, ask on GitHub or message @swibes on Discord.
+      </p>
+      <label class="search">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <span class="sr-only">Search the questions</span>
+        <input id="faq-search" type="search" placeholder="Search" autocomplete="off" />
+      </label>
+      <p class="meta" id="faq-count" aria-live="polite">12 topics</p>
+      <div class="faq">
+        <details>
+          <summary>How do I install Luma?</summary>
+          <p>
+            Download the installer and run it; it installs for your account without administrator
+            rights. Or download the portable ZIP, extract it to a folder you can write to, and run
+            Luma.exe. Keep luma-portable.json and the optional-packages folder beside it. See
+            <a href="download.html">Download</a>.
+          </p>
+        </details>
+        <details>
+          <summary>How do I update without losing my library?</summary>
+          <p>
+            Use Settings › App › Check for updates. Your settings, themes, library, downloads and AI
+            models stay. For a portable copy updated by hand, extract the new version and move your
+            LumaData folder into it. Don't run two copies on the same profile at once.
+          </p>
+        </details>
+        <details>
+          <summary>Which platforms are supported?</summary>
+          <p>
+            Windows 10 and 11, 64-bit. There is no macOS or Linux version. On a phone, use this site
+            to look around and download Luma later on your PC.
+          </p>
+        </details>
+        <details>
+          <summary>Which formats can I use?</summary>
+          <p>
+            Downloads can be MP4, WebM, MKV, AVI or GIF, or audio as MP3, WAV, FLAC, M4A, AAC, OGG
+            or Opus. The quality on offer depends on the site.
+          </p>
+        </details>
+        <details>
+          <summary>Why did a download fail?</summary>
+          <p>
+            Check the link, your connection and your free disk space. Some videos need a sign-in or
+            aren't available in your region. Save only media you own or have permission to save. If
+            it keeps failing, report the error on GitHub without cookies or private links.
+          </p>
+        </details>
+        <details>
+          <summary>How do cookies work?</summary>
+          <p>
+            For videos that need a sign-in, import a Netscape-format cookies.txt in Settings. Luma
+            keeps a filtered copy for supported sites and sends each cookie only to its own site,
+            never to swibes. The copy is still sensitive: remove it in Settings when you no longer
+            need it, delete the original export, and never attach cookies to a bug report.
+          </p>
+        </details>
+        <details>
+          <summary>Why does Windows or my antivirus show a warning?</summary>
+          <p>
+            New downloads often trigger SmartScreen, and Luma has no independent antivirus
+            certification. A warning alone doesn't tell you whether a file is safe. Check that it
+            came from github.com/swibes/Luma and compare its checksum with SHA256SUMS.txt on the
+            release page before running it.
+          </p>
+        </details>
+        <details>
+          <summary>How do I install Lyra?</summary>
+          <p>
+            In Luma, open Extensions and choose Install Lyra. The package comes with Luma. The AI
+            tasks need a model and a runtime, which Lyra downloads when you ask from its AI setup
+            card. See <a href="lyra.html">Lyra Audio Lab</a>.
+          </p>
+        </details>
+        <details>
+          <summary>Does my GPU work with Lyra?</summary>
+          <p>
+            Lyra's AI tasks run on the processor or on a compatible NVIDIA GPU. There is no verified
+            list of every GPU and driver. Lyra checks the runtime when you set it up and falls back
+            to the processor. Keep AI storage paths short.
+          </p>
+        </details>
+        <details>
+          <summary>How do I install the After Effects panel?</summary>
+          <p>
+            Close After Effects, open Extensions in Luma and choose Install next to Luma for After
+            Effects. Then open it in After Effects 2025 from Window › Extensions. See the
+            <a href="after-effects.html">installation guide</a>.
+          </p>
+        </details>
+        <details>
+          <summary>Why can't the panel download a video that works in Luma?</summary>
+          <p>
+            The panel doesn't use cookies imported in Luma, so videos that need a sign-in fail
+            there. Download those in Luma itself. The panel also won't start a download while After
+            Effects renders.
+          </p>
+        </details>
+        <details>
+          <summary>How do I report a bug or contact swibes?</summary>
+          <p>
+            Open an issue on <a href="https://github.com/swibes/Luma/issues">GitHub</a> with your
+            version, the steps that cause it and the error message, with private details removed.
+            You can also message @swibes on Discord. Never post cookies, tokens, private media or
+            your profile folder.
+          </p>
+        </details>
+      </div>
+    </main>
+    <!-- @footer -->
+  </body>
+</html>

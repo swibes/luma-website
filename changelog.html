@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- @head -->
+    <title>Luma changelog</title>
+    <meta
+      name="description"
+      content="What changed in each version of Luma, from 3.0 back to 1.0, with release notes and files from the official GitHub releases."
+    />
+    <link rel="canonical" href="https://lumadesktop.com/changelog.html" />
+    <meta property="og:title" content="Luma changelog" />
+    <meta property="og:description" content="What changed in each version of Luma." />
+    <meta property="og:image" content="https://lumadesktop.com/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <!-- @header -->
+    <main id="main" tabindex="-1" class="wrap page">
+      <h1>Changelog</h1>
+      <p class="sub">
+        Every Luma release, newest first. Files and checksums are on each release's GitHub page.
+      </p>
+
+      <article class="release" id="v3.0.0">
+        <div>
+          <h2>v3.0.0</h2>
+          <span class="label" data-upcoming>Coming soon</span>
+        </div>
+        <div class="body">
+          <p>
+            Luma 3.0 is a rebuilt Luma, with Lyra Audio Lab 1.1.0 and the first Luma for After
+            Effects. Updating from 2.1.4 keeps your settings, themes, downloads, library, projects
+            and installed AI models.
+          </p>
+          <h3>A new interface</h3>
+          <ul>
+            <li>
+              Obsidian, the new default theme. Every earlier theme, your own colours, background
+              images and video, particles and glass stay, and people on another theme keep it.
+            </li>
+            <li>
+              One layout across every page: shared panels, a grouped sidebar you can reorder, plain
+              labels, and <kbd>Ctrl</kbd> <kbd>K</kbd> to jump anywhere.
+            </li>
+            <li>
+              Rebuilt tools: Trim shows a strip of frames, Crop video has a frame you drag and
+              resize, and the converter shows real progress.
+            </li>
+            <li>
+              Rebuilt Settings with one save bar, seasonal looks, and a new startup animation you
+              can turn off.
+            </li>
+          </ul>
+          <h3>Faster</h3>
+          <ul>
+            <li>
+              Luma's own startup work takes 1.1 s instead of 2.0 s, so the window is ready up to 0.9
+              s sooner.
+            </li>
+            <li>
+              With 2,000 files, the library opens in 0.2 s instead of 1.6 s, download history in 8
+              ms instead of 253 ms, and re-indexing after a scan takes 0.9 s instead of 248 s.
+            </li>
+            <li>
+              Lyra separates on the processor 2.3 times faster; results on the GPU are identical to
+              before.
+            </li>
+            <li>A 30-minute test shows no memory growth.</li>
+          </ul>
+          <h3>Safer</h3>
+          <ul>
+            <li>
+              Luma's local interface needs a session that only its own window holds. Pages from
+              other sites can't talk to it.
+            </li>
+            <li>
+              Updates are signed and checked for size and checksum before they run, and never start
+              while downloads, exports or Lyra are working.
+            </li>
+            <li>
+              Everything Luma starts (FFmpeg, downloads, Lyra) ends when Luma does, even after a
+              crash. Nothing else is touched.
+            </li>
+          </ul>
+          <h3>Install your way</h3>
+          <ul>
+            <li>
+              A per-user installer with Start menu and Installed apps entries; uninstalling keeps
+              your data.
+            </li>
+            <li>A portable ZIP that keeps everything in a LumaData folder beside Luma.exe.</li>
+          </ul>
+          <h3>Lyra Audio Lab 1.1.0</h3>
+          <ul>
+            <li>
+              A guided home: pick one of six tasks and Lyra walks you through it. The Studio
+              workspace holds the mixer and stems.
+            </li>
+            <li>
+              Opens in under half a second. Update it from Extensions; your AI models are kept.
+            </li>
+          </ul>
+          <h3>Luma for After Effects 1.0.0</h3>
+          <ul>
+            <li>
+              A panel for After Effects 2025 on Windows that downloads into your project or at the
+              playhead, already encoded for editing.
+            </li>
+            <li>Quick layers and effects, each one Undo step, and an editing timer.</li>
+            <li>
+              Installs from Extensions: a signed package, no developer mode, no registry changes.
+              <a href="after-effects.html">Installation guide</a>
+            </li>
+          </ul>
+          <p class="files" data-released hidden>
+            <a href="https://github.com/swibes/Luma/releases/tag/v3.0.0"
+              >Files and checksums on GitHub</a
+            >
+          </p>
+        </div>
+      </article>
+
+      <p class="notice" data-release-error hidden></p>
+      <div data-changelog>
+        <p class="release">
+          The full list of earlier releases is on
+          <a href="https://github.com/swibes/Luma/releases">GitHub Releases</a>.
+        </p>
+      </div>
+    </main>
+    <!-- @footer -->
+  </body>
+</html>

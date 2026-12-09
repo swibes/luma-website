@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- @head -->
+    <title>Lyra Audio Lab 1.1: separate vocals, mix stems and clean up audio</title>
+    <meta
+      name="description"
+      content="Lyra Audio Lab is Luma's optional audio workspace: separate vocals and music, split lead and backing vocals, explore surround channels, mix stems and clean up recordings, on the processor or a compatible NVIDIA GPU."
+    />
+    <link rel="canonical" href="https://lumadesktop.com/lyra.html" />
+    <meta property="og:title" content="Lyra Audio Lab 1.1" />
+    <meta
+      property="og:description"
+      content="Separate vocals and music, mix stems and clean up recordings, inside Luma."
+    />
+    <meta property="og:image" content="https://lumadesktop.com/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <!-- @header -->
+    <main id="main" tabindex="-1" class="wrap page">
+      <p class="status"><i></i><span>Lyra Audio Lab 1.1.0 · included with Luma 3.0</span></p>
+      <h1>Take a song apart, then put it back together</h1>
+      <p class="sub">
+        Lyra is Luma's optional audio workspace. Pick a task and it walks you through it. Your
+        original file is never changed.
+      </p>
+      <div class="window">
+        <img
+          class="shot"
+          data-shot="lyra"
+          src="/shots/obsidian/lyra.webp"
+          width="1440"
+          height="662"
+          alt="Lyra Audio Lab's home in the Obsidian theme: six tasks, recent projects and AI setup"
+          fetchpriority="high"
+        />
+      </div>
+
+      <section class="band" aria-labelledby="tasks-h">
+        <h2 id="tasks-h">Six tasks</h2>
+        <ul class="tasks">
+          <li>
+            <h3>Separate vocals and music</h3>
+            <p>A clean vocal and an instrumental from one song</p>
+            <span class="tag">Uses AI</span>
+          </li>
+          <li>
+            <h3>Split lead and backing vocals</h3>
+            <p>
+              Lead voice, harmonies and the music as three tracks. Expect some bleed between them.
+            </p>
+            <span class="tag">Uses AI, experimental</span>
+          </li>
+          <li>
+            <h3>Explore stereo and surround</h3>
+            <p>Open each channel of a stereo or 5.1 file as its own track</p>
+          </li>
+          <li>
+            <h3>Mix tracks you already have</h3>
+            <p>Line up to 16 separate stems and balance them</p>
+          </li>
+          <li>
+            <h3>Clean up a recording</h3>
+            <p>Reduce hiss, even out loudness, adjust tone and speed</p>
+          </li>
+          <li>
+            <h3>Convert and export</h3>
+            <p>Save a mix or every track as WAV, FLAC, MP3 and more</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="band dl" aria-labelledby="run-h">
+        <div>
+          <h2 id="run-h">How it runs</h2>
+          <ul class="list">
+            <li>The four tasks without AI work on any PC, straight after installing Lyra.</li>
+            <li>
+              The AI tasks need a separation model and a runtime, which Lyra downloads once when you
+              ask, from its AI setup card. They are kept when you remove Lyra.
+            </li>
+            <li>
+              They run on the processor, or on a compatible NVIDIA GPU. With Luma 3.0, separation on
+              the processor is 2.3 times faster than before.
+            </li>
+            <li>Lyra runs in its own process at low priority, so Luma stays responsive.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Install Lyra</h2>
+          <ol class="how">
+            <li><b>Download Luma</b> and open it.</li>
+            <li>Open <b>Extensions</b> and choose <b>Install Lyra</b>.</li>
+            <li>Open <b>Lyra Audio Lab</b> from the sidebar and pick a task.</li>
+          </ol>
+          <p class="meta">Lyra 1.1.0 comes with Luma 3.0.</p>
+          <a class="btn primary" href="download.html">Download Luma</a>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="lim-h">
+        <h2 id="lim-h">Good to know</h2>
+        <ul class="list">
+          <li>Lead and backing separation is experimental and may contain bleed.</li>
+          <li>
+            Four- and six-stem separation and general model selection are not available. Full Atmos
+            object decoding is not claimed.
+          </li>
+          <li>Keep AI storage paths short: very long paths can exceed Windows loader limits.</li>
+        </ul>
+      </section>
+    </main>
+    <!-- @footer -->
+  </body>
+</html>
